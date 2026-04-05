@@ -1,0 +1,175 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Matches - IPL Friends League{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Manage Matches</h2>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Add New Match Form -->
+    <div class="col-md-4">
+        <div class="card"
+            <div class="card-header">
+                <h5 class="mb-0">Add New Match</h5>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('admin_matches') }}">
+                    <input type="hidden" name="action" value="add">
+
+                    <div class="mb-3">
+                        <label class="form-label">Team 1</label>
+                        <select class="form-select" name="team1" required>
+                            <option value="">Select Team</option>
+                            <option value="CSK">Chennai Super Kings (CSK)</option>
+                            <option value="MI">Mumbai Indians (MI)</option>
+                            <option value="RCB">Royal Challengers Bangalore (RCB)</option>
+                            <option value="KKR">Kolkata Knight Riders (KKR)</option>
+                            <option value="SRH">Sunrisers Hyderabad (SRH)</option>
+                            <option value="DC">Delhi Capitals (DC)</option>
+                            <option value="PBKS">Punjab Kings (PBKS)</option>
+                            <option value="RR">Rajasthan Royals (RR)</option>
+                            <option value="LSG">Lucknow Super Giants (LSG)</option>
+                            <option value="GT">Gujarat Titans (GT)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Team 2</label>
+                        <select class="form-select" name="team2" required>
+                            <option value="">Select Team</option>
+                            <option value="CSK">Chennai Super Kings (CSK)</option>
+                            <option value="MI">Mumbai Indians (MI)</option>
+                            <option value="RCB">Royal Challengers Bangalore (RCB)</option>
+                            <option value="KKR">Kolkata Knight Riders (KKR)</option>
+                            <option value="SRH">Sunrisers Hyderabad (SRH)</option>
+                            <option value="DC">Delhi Capitals (DC)</option>
+                            <option value="PBKS">Punjab Kings (PBKS)</option>
+                            <option value="RR">Rajasthan Royals (RR)</option>
+                            <option value="LSG">Lucknow Super Giants (LSG)</option>
+                            <option value="GT">Gujarat Titans (GT)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Match Date & Time</label>
+                        <input type="datetime-local" class="form-control" name="match_date" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Venue (Optional)</label>
+                        <input type="text" class="form-control" name="venue" placeholder="e.g., Wankhede Stadium, Mumbai">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Points</label>
+                        <input type="number" class="form-control" name="points" value="15" min="1" max="100">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary">Add Match</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Match List -->
+    <div class="col-md-8">
+        <div class="card"
+            <div class="card-header">
+                <h5 class="mb-0">All Matches</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-sm mb-0">
+                        <thead>
+                            <tr>
+                                <th>Match</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Winner</th>
+                                <th>Predictions</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for match in matches %}
+                            <tr>
+                                <td>{{ match.team1 }} vs {{ match.team2 }}</td>
+                                <td><small>{{ match.match_date }}</small></td>
+                                <td>
+                                    {% if match.status == 'upcoming' %}
+                                        <span class="badge bg-primary">Upcoming</span>
+                                    {% elif match.status == 'completed' %}
+                                        <span class="badge bg-success">Completed</span>
+                                    {% endif %}
+                                </td>
+                                <td>{% if match.winner %}{{ match.winner }}{% else %}-{% endif %}</td>
+                                <td>{{ match.prediction_count }}</td>
+                                <td>
+                                    {% if match.status == 'upcoming' %}
+                                        <button class="btn btn-sm btn-success" data-bs-toggle="modal" data-bs-target="#updateMatch{{ match.id }}">
+                                            Update
+                                        </button>
+                                    {% else %}
+                                        <span class="text-muted">Done</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Update Match Modals -->
+{% for match in matches %}
+<div class="modal fade" id="updateMatch{{ match.id }}" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Update Match Result</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST" action="{{ url_for('admin_matches') }}">
+                <div class="modal-body">
+                    <input type="hidden" name="action" value="update">
+                    <input type="hidden" name="match_id" value="{{ match.id }}">
+
+                    <p><strong>{{ match.team1 }} vs {{ match.team2 }}</strong></p>
+
+                    <div class="mb-3">
+                        <label class="form-label">Winner</label>
+                        <select class="form-select" name="winner" required>
+                            <option value="{{ match.team1 }}">{{ match.team1 }}</option>
+                            <option value="{{ match.team2 }}">{{ match.team2 }}</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">{{ match.team1 }} Score</label>
+                        <input type="text" class="form-control" name="team1_score" placeholder="e.g., 185/5 (20)">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">{{ match.team2 }} Score</label>
+                        <input type="text" class="form-control" name="team2_score" placeholder="e.g., 172/8 (20)">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">Update & Award Points</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

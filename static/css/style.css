@@ -1,0 +1,252 @@
+:root {
+    --ipl-blue: #19388A;
+    --ipl-orange: #FF6B00;
+    --ipl-gold: #FFD700;
+}
+
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Navbar */
+.bg-ipl {
+    background: linear-gradient(135deg, var(--ipl-blue) 0%, #0d1f4c 100%);
+}
+
+.navbar-brand {
+    color: var(--ipl-gold) !important;
+    font-size: 1.5rem;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, var(--ipl-blue) 0%, #0d1f4c 100%);
+    color: white;
+    border-radius: 10px;
+}
+
+.hero-section h1 {
+    color: var(--ipl-gold);
+}
+
+/* Team Badges */
+.team-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Team Colors */
+[data-team="CSK"], [data-team="Chennai Super Kings"] {
+    background-color: #F7D418;
+    color: #1C1C1C;
+}
+
+[data-team="MI"], [data-team="Mumbai Indians"] {
+    background-color: #004BA0;
+    color: white;
+}
+
+[data-team="RCB"], [data-team="Royal Challengers Bangalore"] {
+    background-color: #EC1C24;
+    color: white;
+}
+
+[data-team="KKR"], [data-team="Kolkata Knight Riders"] {
+    background-color: #3A225D;
+    color: #F2C029;
+}
+
+[data-team="SRH"], [data-team="Sunrisers Hyderabad"] {
+    background-color: #FF822A;
+    color: white;
+}
+
+[data-team="DC"], [data-team="Delhi Capitals"] {
+    background-color: #0078BC;
+    color: white;
+}
+
+[data-team="PBKS"], [data-team="Punjab Kings"] {
+    background-color: #D71920;
+    color: white;
+}
+
+[data-team="RR"], [data-team="Rajasthan Royals"] {
+    background-color: #254AA5;
+    color: #F7D418;
+}
+
+[data-team="LSG"], [data-team="Lucknow Super Giants"] {
+    background-color: #0057E7;
+    color: white;
+}
+
+[data-team="GT"], [data-team="Gujarat Titans"] {
+    background-color: #1B2133;
+    color: #77C7F2;
+}
+
+/* Match Cards */
+.match-card {
+    transition: transform 0.2s;
+}
+
+.match-card:hover {
+    transform: translateY(-2px);
+}
+
+.match-completed {
+    opacity: 0.8;
+}
+
+.match-live {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0.4); }
+    70% { box-shadow: 0 0 0 10px rgba(220, 53, 69, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(220, 53, 69, 0); }
+}
+
+/* Team Section in Matches */
+.team-section {
+    padding: 10px;
+    border-radius: 8px;
+    transition: all 0.3s;
+}
+
+.team-section.winner {
+    background-color: rgba(40, 167, 69, 0.1);
+    border: 2px solid #28a745;
+}
+
+.team-name {
+    margin-bottom: 5px;
+}
+
+.score {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Prediction Cards */
+.prediction-option input[type="radio"] {
+    display: none;
+}
+
+.prediction-option input[type="radio"]:checked + .prediction-card {
+    border-color: #28a745 !important;
+    background-color: rgba(40, 167, 69, 0.1);
+    box-shadow: 0 0 10px rgba(40, 167, 69, 0.3);
+}
+
+.prediction-card {
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.prediction-card:hover {
+    border-color: var(--ipl-blue) !important;
+    transform: scale(1.02);
+}
+
+/* Leaderboard */
+.rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-weight: bold;
+    color: white;
+}
+
+.rank-1 {
+    background-color: gold;
+    color: #333;
+}
+
+.rank-2 {
+    background-color: silver;
+    color: #333;
+}
+
+.rank-3 {
+    background-color: #cd7f32;
+    color: white;
+}
+
+.points-badge {
+    background: linear-gradient(135deg, var(--ipl-blue), var(--ipl-orange));
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-weight: bold;
+}
+
+/* Badges */
+.bg-bronze {
+    background-color: #cd7f32;
+}
+
+/* Admin Stats Cards */
+.card .display-4 {
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 2rem 1rem !important;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .team-badge {
+        font-size: 0.75rem;
+        padding: 5px 10px;
+    }
+}
+
+/* Footer */
+footer {
+    border-top: 1px solid #dee2e6;
+    margin-top: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--ipl-blue);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0d1f4c;
+}

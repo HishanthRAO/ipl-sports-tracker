@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Make Predictions - IPL Friends League{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Predict Match Winners</h2>
+        <p class="text-muted mb-4">Earn <strong>15 points</strong> for each correct prediction!</p>
+
+        {% if matches %}
+            {% for match in matches %}
+            <div class="card mb-4">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <span class="badge bg-primary">Upcoming</span>
+                            <span class="badge bg-warning ms-2">15 Points</span>
+                        </div>
+                        <div class="col-md-6 text-md-end">
+                            <small class="text-muted">{{ match.match_date }}</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('predict') }}">
+                        <input type="hidden" name="match_id" value="{{ match.id }}">
+
+                        <div class="row align-items-center">
+                            <!-- Team 1 -->
+                            <div class="col-md-5">
+                                <label class="prediction-option w-100">
+                                    <input type="radio" name="predicted_winner" value="{{ match.team1 }}"
+                                           {% if match.predicted_winner == match.team1 %}checked{% endif %} required>
+                                    <div class="prediction-card p-3 border rounded text-center">
+                                        <h5 data-team="{{ match.team1 }}">{{ match.team1 }}</h5>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- VS -->
+                            <div class="col-md-2 text-center">
+                                <h5 class="text-muted">VS</h5>
+                                {% if match.venue %}
+                                    <small class="text-muted d-block">{{ match.venue }}</small>
+                                {% endif %}
+                            </div>
+
+                            <!-- Team 2 -->
+                            <div class="col-md-5">
+                                <label class="prediction-option w-100">
+                                    <input type="radio" name="predicted_winner" value="{{ match.team2 }}"
+                                           {% if match.predicted_winner == match.team2 %}checked{% endif %} required>
+                                    <div class="prediction-card p-3 border rounded text-center">
+                                        <h5 data-team="{{ match.team2 }}">{{ match.team2 }}</h5>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-12 text-center">
+                                {% if match.predicted_winner %}
+                                    <div class="alert alert-info d-inline-block mb-0">
+                                        <strong>Your prediction:</strong> {{ match.predicted_winner }}
+                                        <button type="submit" class="btn btn-sm btn-primary ms-3">Update Prediction</button>
+                                    </div>
+                                {% else %}
+                                    <button type="submit" class="btn btn-primary">Submit Prediction</button>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                <h5>No upcoming matches</h5>
+                <p class="mb-0">There are no upcoming matches available for prediction. Check the <a href="{{ url_for('schedule') }}">schedule</a> for all matches.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

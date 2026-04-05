@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Match Schedule - IPL Friends League{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">IPL Match Schedule</h2>
+
+        {% if matches %}
+            {% for match in matches %}
+            <div class="match-card mb-4 {% if match.status == 'completed' %}match-completed{% elif match.status == 'live' %}match-live{% endif %}">
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <!-- Match Status Badge -->
+                            <div class="col-12 mb-3">
+                                {% if match.status == 'upcoming' %}
+                                    <span class="badge bg-primary">Upcoming</span>
+                                {% elif match.status == 'live' %}
+                                    <span class="badge bg-danger">LIVE</span>
+                                {% elif match.status == 'completed' %}
+                                    <span class="badge bg-success">Completed</span>
+                                {% endif %}
+                                <span class="badge bg-warning ms-2">15 Points</span>
+                            </div>
+
+                            <!-- Team 1 -->
+                            <div class="col-md-4 text-md-end">
+                                <div class="team-section {% if match.winner == match.team1 %}winner{% endif %}">
+                                    <h4 class="team-name" data-team="{{ match.team1 }}">{{ match.team1 }}</h4>
+                                    {% if match.team1_score %}
+                                        <p class="score mb-0">{{ match.team1_score }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- VS -->
+                            <div class="col-md-2 text-center">
+                                <h5 class="text-muted">VS</h5>
+                                {% if match.status == 'completed' %}
+                                    <div class="match-result mt-2">
+                                        {% if match.winner %}
+                                            <span class="badge bg-success">{{ match.winner }} Won</span>
+                                        {% endif %}
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            <!-- Team 2 -->
+                            <div class="col-md-4">
+                                <div class="team-section {% if match.winner == match.team2 %}winner{% endif %}">
+                                    <h4 class="team-name" data-team="{{ match.team2 }}">{{ match.team2 }}</h4>
+                                    {% if match.team2_score %}
+                                        <p class="score mb-0">{{ match.team2_score }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Match Details -->
+                            <div class="col-md-2 text-md-end">
+                                <small class="text-muted d-block">{{ match.match_date }}</small>
+                                {% if match.venue %}
+                                    <small class="text-muted d-block">{{ match.venue }}</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="alert alert-info">
+                <p class="mb-0">No matches scheduled yet. Check back later!</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

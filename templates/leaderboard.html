@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard - IPL Friends League{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2 class="mb-4 text-center">Leaderboard</h2>
+
+        <div class="card"
+            <div class="card-header">
+                <h5 class="mb-0">Player Rankings</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th class="text-center">Rank</th>
+                                <th>Player</th>
+                                <th class="text-center">Matches Played</th>
+                                <th class="text-center">Wins</th>
+                                <th class="text-center">Win %</th>
+                                <th class="text-end">Total Points</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for player in players %}
+                            <tr {% if session.username == player.username %}class="table-primary"{% endif %}>
+                                <td class="text-center">
+                                    {% if loop.index == 1 %}
+                                        <span class="rank-badge rank-1">1</span>
+                                    {% elif loop.index == 2 %}
+                                        <span class="rank-badge rank-2">2</span>
+                                    {% elif loop.index == 3 %}
+                                        <span class="rank-badge rank-3">3</span>
+                                    {% else %}
+                                        {{ loop.index }}
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    <strong>{{ player.username }}</strong>
+                                    {% if session.username == player.username %}
+                                        <span class="badge bg-primary ms-2">You</span>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center">{{ player.matches_played or 0 }}</td>
+                                <td class="text-center">{{ player.matches_won or 0 }}</td>
+                                <td class="text-center">{{ player.win_percentage or '0.00' }}%</td>
+                                <td class="text-end">
+                                    <span class="points-badge">{{ player.total_points or 0 }}</span>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">
+                                    <h5>No scores yet</h5>
+                                    <p>Be the first to <a href="{{ url_for('predict') }}">make predictions</a>!</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rules Card -->
+        <div class="card mt-4">
+            <div class="card-header">
+                <h5 class="mb-0">Scoring Rules</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Correct Prediction
+                        <span class="badge bg-success rounded-pill">+15 points</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Wrong Prediction
+                        <span class="badge bg-secondary rounded-pill">0 points</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        Matches Played
+                        <span class="badge bg-primary rounded-pill">Tracked</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

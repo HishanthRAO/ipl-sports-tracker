@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users - IPL Friends League{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Manage Players</h2>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <div class="card"
+            <div class="card-header">
+                <h5 class="mb-0">All Players</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th class="text-center">Matches Played</th>
+                                <th class="text-center">Wins</th>
+                                <th class="text-end">Total Points</th>
+                                <th>Joined</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr>
+                                <td>{{ user.id }}</td>
+                                <td>
+                                    <strong>{{ user.username }}</strong>
+                                </td>
+                                <td class="text-center">{{ user.matches_played or 0 }}</td>
+                                <td class="text-center">{{ user.matches_won or 0 }}</td>
+                                <td class="text-end">
+                                    <span class="badge bg-primary">{{ user.total_points or 0 }}</span>
+                                </td>
+                                <td>
+                                    <small class="text-muted">{{ user.created_at }}</small>
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <td colspan="6" class="text-center py-4 text-muted">
+                                    <p class="mb-0">No players registered yet.</p>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card"
+            <div class="card-header">
+                <h5 class="mb-0">Statistics</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between">
+                        <span>Total Players</span>
+                        <span class="badge bg-primary">{{ users|length }}</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

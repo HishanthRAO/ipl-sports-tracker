@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - IPL Friends League{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Admin Dashboard</h2>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Stats Cards -->
+    <div class="col-md-3">
+        <div class="card text-center bg-primary text-white">
+            <div class="card-body">
+                <h3 class="display-4">{{ total_matches }}</h3>
+                <p class="mb-0">Total Matches</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center bg-success text-white">
+            <div class="card-body">
+                <h3 class="display-4">{{ total_users }}</h3>
+                <p class="mb-0">Total Players</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center bg-warning">
+            <div class="card-body">
+                <h3 class="display-4">{{ upcoming }}</h3>
+                <p class="mb-0">Upcoming</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center bg-info text-white">
+            <div class="card-body">
+                <h3 class="display-4">{{ completed }}</h3>
+                <p class="mb-0">Completed</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- Quick Actions -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Quick Actions</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-grid gap-2">
+                    <a href="{{ url_for('admin_matches') }}" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Manage Matches
+                    </a>
+                    <a href="{{ url_for('admin_users') }}" class="btn btn-info">
+                        <i class="fas fa-users"></i> View Players
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Info -->
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5 class="mb-0">Admin Instructions</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-unstyled mb-0">
+                    <li class="mb-2">
+                        <strong>1. Add Matches:</strong> Use "Manage Matches" to add upcoming IPL matches
+                    </li>
+                    <li class="mb-2">
+                        <strong>2. Update Results:</strong> After a match ends, update the winner and scores
+                    </li>
+                    <li class="mb-2">
+                        <strong>3. Points Awarded:</strong> 15 points are automatically awarded for correct predictions
+                    </li>
+                    <li>
+                        <strong>4. Leaderboard:</strong> Scores update automatically when match results are entered
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
